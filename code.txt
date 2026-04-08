@@ -1,0 +1,80 @@
+const result = await setupReplitAIIntegrations({
+    providerSlug: "openai",
+    providerUrlEnvVarName: "AI_INTEGRATIONS_OPENAI_BASE_URL",
+    providerApiKeyEnvVarName: "AI_INTEGRATIONS_OPENAI_API_KEY"
+});
+console.log(JSON.stringify(result));
+$ cp -r .local/skills/ai-integrations-openai/templates/lib/* l
+await startAsyncSubagent({
+    task: `Build the frontend for an Intelligent Database Design System — a professional tool for architects, backend engineers, and technical leads who want to stop writing boilerplate schema SQL and start focusing on what matters.
+Product identity: A precision instrument for database architects — like having a senior DBA at your side who never sleeps, never forgets a foreign key, and always suggests the right index.
+Vibe: Dense, intelligent, and commanding. Like a dark IDE crossed with a data engineering workbench. Every pixel earns its place. When you open it, you feel competent.
+Pages (use wouter with base path from import.meta.env.BASE_URL):
+- "/" (redirect to /projects or show dashboard)
+- "/dashboard" — overview with stats (total projects, generations by type, recent activity). Use useGetProjectStats and useListProjects hooks
+- "/projects" — list all projects, create new project. Use useListProjects, useCreateProject hooks
+- "/projects/:id" — main project workspace with 5 tabs:
+  • Schema Generator: textarea for business requirements, DB type selector (PostgreSQL/MySQL/SQLite), "Generate Schema" button. Shows generated SQL with syntax highlighting (use a <pre> block with monospace font), table list, relationships diagram (simple visual representation), performance/scalability notes. Use useGenerateSchema mutation
+  • SQL Queries: shows schema input + query type selectors (CRUD/Analytics/Search/Performance/Maintenance), generates SQL queries. Shows each query with name, description, SQL code block, category badge, complexity indicator. Use useGenerateQueries mutation
+  • Migrations: from/to schema comparison, generates UP and DOWN migration scripts. Shows migration steps list and warnings. Use useGenerateMigrations mutation  
+  • DAL Generator: language selector (TypeScript/Python/Go/Java), ORM field, generates data access layer code with multiple files shown in tabs. Use useGenerateDal mutation
+  • Optimizer: paste schema, get optimization score (0-100 with visual indicator), suggestions by priority (critical/high/medium/low), index suggestions, normal form analysis. Use useOptimizeSchema mutation
+- "/projects/:id/history" — generation history for a project. Use useListGenerations hook
+- "/templates" — browse built-in schema templates (e-commerce, blog, social network, SaaS, etc). Use useListTemplates hook. Clicking a template should navigate to /projects/new with the template requirements pre-filled
+Data types:
+- Project: { id, name, description, dbType (postgresql/mysql/sqlite), requirements, currentSchema, generationCount, createdAt, updatedAt }
+- Generation: { id, projectId, type (schema/queries/migrations/dal/optimization), input, output, language, metadata, createdAt }
+- SchemaResult: { generationId, sql, tables (name, columns), relationships (type: one-to-one/one-to-many/many-to-many), indexes, explanation, performanceNotes, scalabilityNotes }
+- OptimizationResult: { score, suggestions (priority: critical/high/medium/low, category, title, description, sqlFix), indexSuggestions, normalFormAnalysis, scalabilityAnalysis }
+Available API hooks (import from @workspace/api-client-react):
+- useListProjects, getListProjectsQueryKey
+- useCreateProject (mutation)
+- useGetProject(id), getGetProjectQueryKey(id)
+- useUpdateProject (mutation)
+- useDeleteProject (mutation)
+- useListGenerations(id), getListGenerationsQueryKey(id)
+- useGenerateSchema (mutation — POST /projects/{id}/generate-schema)
+- useGenerateQueries (mutation — POST /projects/{id}/generate-queries)
+- useGenerateMigrations (mutation — POST /projects/{id}/generate-migrations)
+- useGenerateDal (mutation — POST /projects/{id}/generate-dal)
+- useOptimizeSchema (mutation — POST /projects/{id}/optimize)
+- useGetProjectStats, getGetProjectStatsQueryKey
+- useListTemplates, getListTemplatesQueryKey
+Important implementation notes:
+- Mutations that hit /projects/{id}/generate-* need to pass the project id as a path param. Use: mutation.mutate({ id: projectId, data: { requirements: "..." } })
+- Import hooks from @workspace/api-client-react, never relative paths
+- Hooks return T directly (not wrapped)
+- Query hook options: useGetProject(id, { query: { enabled: !!id, queryKey: getGetProjectQueryKey(id) } })
+- Show isPending states on all mutation buttons with a loading indicator
+- Use ALL the provided hooks
+- Do not use emojis anywhere in the UI
+- Add data-testid to all interactive elements and displays
+- Code output sections should use monospace font with dark background (code blocks)
+- Support light and dark mode with a toggle in the header
+- Show copy-to-clipboard buttons on all code/SQL output blocks
+- After mutations that succeed, invalidate the relevant project and history query caches
+- The optimization score (0-100) should be shown as a large circular progress indicator or score badge
+- For the schema tab, also allow updating the project's currentSchema from the generated result
+- Make the SQL/code output areas large enough to read (min 300px height with scroll)
+- Include empty states for all lists and history
+Prioritize clarity and polish. Dense but organized. Users spend hours here — reward that with thoughtful details. Make a bold, deliberate color choice that someone would remember after closing the tab. Prioritize clarity and polish — this should feel like a product a senior engineer chose to use, not one they were assigned.`,
+    specialization: "DESIGN",
+    relevantFiles: [
+        "lib/api-client-react/src/generated/api.ts",
+        "lib/api-client-react/src/generated/api.schemas.ts",
+        "artifacts/db-designer/src/index.css",
+        "artifacts/db-designer/src/App.tsx",
+        "artifacts/db-designer/package.json",
+        ".local/skills/react-vite/references/frontend_general_rules.md"
+    ]
+});
+console.log("Design subagent launched");
+const dbStatus = await checkDatabase();
+console.log(JSON.stringify(dbStatus));
+
+const result = await createDatabase();
+console.log(JSON.stringify(result));
+
+const result = await createDatabase();
+console.log(JSON.stringify(result));
+
